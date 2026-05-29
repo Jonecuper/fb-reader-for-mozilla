@@ -3,21 +3,15 @@
   "manifest_version": 2,
   "name": "FB2 Night Reader",
   "version": "1.0.0",
-  "homepage_url": "https://github.com/anomalyco/fb-reader-for-mozilla",
-  "icons": {
-    "16": "icons/icon-16.png",
-    "24": "icons/icon-24.png",
-    "32": "icons/icon-32.png",
-    "48": "icons/icon-48.png",
-    "64": "icons/icon-64.png",
-    "96": "icons/icon-96.png",
-    "128": "icons/icon-128.png"
-  },
+  "homepage_url": "https://github.com/Jonecuper/fb-reader-for-mozilla",
 
-  "applications": {
+  "browser_specific_settings": {
     "gecko": {
       "id": "fb2-night-reader@local",
-      "strict_min_version": "68.0"
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
 
