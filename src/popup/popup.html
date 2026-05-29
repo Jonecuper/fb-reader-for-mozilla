@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <span class="title" data-i18n="title">FB2 Reader</span>
+    <button id="langBtn" class="lang-btn" data-i18n="langBtn">RU</button>
+  </div>
+
+  <div class="section">
+    <label class="row">
+      <span class="label" data-i18n="themeLabel">Theme</span>
+      <select id="theme">
+        <option value="light" data-i18n="themeLight">Light</option>
+        <option value="dark" data-i18n="themeDark">Dark</option>
+        <option value="sepia" data-i18n="themeSepia">Sepia</option>
+        <option value="slate" data-i18n="themeSlate">Slate</option>
+        <option value="custom" data-i18n="themeCustom">Custom</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="section">
+    <div class="section-title" data-i18n="sectionTypography">Typography</div>
+
+    <label class="row">
+      <span class="label" data-i18n="fontLabel">Font</span>
+      <select id="fontFamily">
+        <option value='Georgia, "Times New Roman", serif' data-i18n="fontGeorgia">Georgia</option>
+        <option value='"Times New Roman", Times, serif' data-i18n="fontTimes">Times New Roman</option>
+        <option value='Arial, Helvetica, sans-serif' data-i18n="fontArial">Arial</option>
+        <option value='Verdana, Geneva, sans-serif' data-i18n="fontVerdana">Verdana</option>
+        <option value='"Courier New", Courier, monospace' data-i18n="fontCourier">Courier New</option>
+        <option value='system-ui, sans-serif' data-i18n="fontSystem">System UI</option>
+        <option value='custom' data-i18n="fontCustom">Custom...</option>
+      </select>
+    </label>
+
+    <label class="row" id="customFontRow" hidden>
+      <span class="label" data-i18n="fontCustom">Custom</span>
+      <input type="text" id="customFont" data-i18n="customFontPlaceholder" placeholder='e.g. "Open Sans", sans-serif' />
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="sizeLabel">Size</span>
+      <span class="range-wrap">
+        <input type="range" id="fontSize" min="12" max="28" step="1" value="16" />
+        <span class="range-val" id="fontSizeVal">16px</span>
+      </span>
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="lineHeightLabel">Line height</span>
+      <span class="range-wrap">
+        <input type="range" id="lineHeight" min="12" max="28" step="1" value="16" />
+        <span class="range-val" id="lineHeightVal">1.6</span>
+      </span>
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="alignLabel">Align</span>
+      <select id="textAlign">
+        <option value="justify" data-i18n="alignJustify">Justify</option>
+        <option value="left" data-i18n="alignLeft">Left</option>
+        <option value="right" data-i18n="alignRight">Right</option>
+        <option value="center" data-i18n="alignCenter">Center</option>
+      </select>
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="paraIndentLabel">Para indent</span>
+      <span class="range-wrap">
+        <input type="range" id="paraIndent" min="0" max="30" step="1" value="0" />
+        <span class="range-val" id="paraIndentVal">0em</span>
+      </span>
+    </label>
+  </div>
+
+   <div class="section">
+    <div class="section-title" data-i18n="sectionColors">Colors</div>
+
+    <label class="row">
+      <span class="label" data-i18n="bgLabel">Background</span>
+      <span class="color-wrap">
+        <span class="color-swatch" id="bgSwatch" tabindex="0"></span>
+        <input type="text" id="bgColor" class="color-text" value="#faf8f5" maxlength="7" />
+      </span>
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="textLabel">Text</span>
+      <span class="color-wrap">
+        <span class="color-swatch" id="textSwatch" tabindex="0"></span>
+        <input type="text" id="textColor" class="color-text" value="#1a1a1a" maxlength="7" />
+      </span>
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="linkLabel">Links</span>
+      <span class="color-wrap">
+        <span class="color-swatch" id="linkSwatch" tabindex="0"></span>
+        <input type="text" id="linkColor" class="color-text" value="#0055cc" maxlength="7" />
+      </span>
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="visitedLabel">Visited</span>
+      <span class="color-wrap">
+        <span class="color-swatch" id="linkVisitedSwatch" tabindex="0"></span>
+        <input type="text" id="linkVisitedColor" class="color-text" value="#551a8b" maxlength="7" />
+      </span>
+    </label>
+
+    <div id="colorPalette" class="color-palette" hidden>
+      <div class="palette-row">
+        <span class="palette-cell" data-color="#0a0a0a" style="background:#0a0a0a"></span>
+        <span class="palette-cell" data-color="#1a1a1a" style="background:#1a1a1a"></span>
+        <span class="palette-cell" data-color="#2a2a2a" style="background:#2a2a2a"></span>
+        <span class="palette-cell" data-color="#3a3a3a" style="background:#3a3a3a"></span>
+        <span class="palette-cell" data-color="#4a4a4a" style="background:#4a4a4a"></span>
+        <span class="palette-cell" data-color="#5a5a5a" style="background:#5a5a5a"></span>
+        <span class="palette-cell" data-color="#6a6a6a" style="background:#6a6a6a"></span>
+        <span class="palette-cell" data-color="#7a7a7a" style="background:#7a7a7a"></span>
+        <span class="palette-cell" data-color="#8a8a8a" style="background:#8a8a8a"></span>
+        <span class="palette-cell" data-color="#999999" style="background:#999999"></span>
+      </div>
+      <div class="palette-row">
+        <span class="palette-cell" data-color="#b7b7b7" style="background:#b7b7b7"></span>
+        <span class="palette-cell" data-color="#cccccc" style="background:#cccccc"></span>
+        <span class="palette-cell" data-color="#d9d9d9" style="background:#d9d9d9"></span>
+        <span class="palette-cell" data-color="#e0e0e0" style="background:#e0e0e0"></span>
+        <span class="palette-cell" data-color="#eeeeee" style="background:#eeeeee"></span>
+        <span class="palette-cell" data-color="#f3f3f3" style="background:#f3f3f3"></span>
+        <span class="palette-cell" data-color="#fafafa" style="background:#fafafa"></span>
+        <span class="palette-cell" data-color="#ffffff" style="background:#ffffff"></span>
+        <span class="palette-cell" data-color="#e8e4de" style="background:#e8e4de"></span>
+        <span class="palette-cell" data-color="#faf8f5" style="background:#faf8f5"></span>
+      </div>
+      <div class="palette-row">
+        <span class="palette-cell" data-color="#980000" style="background:#980000"></span>
+        <span class="palette-cell" data-color="#ff0000" style="background:#ff0000"></span>
+        <span class="palette-cell" data-color="#ff9900" style="background:#ff9900"></span>
+        <span class="palette-cell" data-color="#ffff00" style="background:#ffff00"></span>
+        <span class="palette-cell" data-color="#00ff00" style="background:#00ff00"></span>
+        <span class="palette-cell" data-color="#00ffff" style="background:#00ffff"></span>
+        <span class="palette-cell" data-color="#4a86e8" style="background:#4a86e8"></span>
+        <span class="palette-cell" data-color="#0000ff" style="background:#0000ff"></span>
+        <span class="palette-cell" data-color="#9900ff" style="background:#9900ff"></span>
+        <span class="palette-cell" data-color="#ff00ff" style="background:#ff00ff"></span>
+      </div>
+      <div class="palette-row">
+        <span class="palette-cell" data-color="#e6b8af" style="background:#e6b8af"></span>
+        <span class="palette-cell" data-color="#f4cccc" style="background:#f4cccc"></span>
+        <span class="palette-cell" data-color="#fce5cd" style="background:#fce5cd"></span>
+        <span class="palette-cell" data-color="#fff2cc" style="background:#fff2cc"></span>
+        <span class="palette-cell" data-color="#d9ead3" style="background:#d9ead3"></span>
+        <span class="palette-cell" data-color="#d0e0e3" style="background:#d0e0e3"></span>
+        <span class="palette-cell" data-color="#c9daf8" style="background:#c9daf8"></span>
+        <span class="palette-cell" data-color="#cfe2f3" style="background:#cfe2f3"></span>
+        <span class="palette-cell" data-color="#d9d2e9" style="background:#d9d2e9"></span>
+        <span class="palette-cell" data-color="#ead1dc" style="background:#ead1dc"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title" data-i18n="sectionLayout">Page Layout</div>
+
+    <label class="row">
+      <span class="label" data-i18n="widthLabel">Width</span>
+      <span class="range-wrap">
+        <input type="range" id="pageWidth" min="30" max="80" step="1" value="45" />
+        <span class="range-val" id="pageWidthVal">45em</span>
+      </span>
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="marginLabel">Margin</span>
+      <span class="range-wrap">
+        <input type="range" id="marginTop" min="5" max="50" step="1" value="25" />
+        <span class="range-val" id="marginTopVal">2.5em</span>
+      </span>
+    </label>
+
+    <label class="row">
+      <span class="label" data-i18n="paraGapLabel">Para gap</span>
+      <span class="range-wrap">
+        <input type="range" id="paraSpacing" min="0" max="30" step="1" value="10" />
+        <span class="range-val" id="paraSpacingVal">1.0em</span>
+      </span>
+    </label>
+  </div>
+
+  <div class="actions">
+    <button id="resetBtn" data-i18n="resetBtn">Reset to defaults</button>
+  </div>
+</div>
+
+<script src="../settings.js"></script>
+<script src="../i18n.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

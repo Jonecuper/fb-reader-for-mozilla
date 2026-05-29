@@ -1,0 +1,116 @@
+@namespace url("http://www.w3.org/1999/xhtml");
+@namespace fb2 url("http://www.gribuser.ru/xml/fictionbook/2.0");
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+a {
+    color: var(--fb-link, #0055cc);
+}
+
+a:visited {
+    color: var(--fb-link-visited, #551a8b);
+}
+
+a:focus {
+    outline: none;
+}
+
+div#contents {
+    z-index: 3;
+    background: var(--fb-toc-bg, #fff8dc);
+    border: 1px solid var(--fb-toc-border, #ffa500);
+    border-left: 0;
+    border-top: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    font-family: sans-serif;
+    width: -moz-max-content;
+    max-width: 25em;
+    -moz-border-radius-bottomright: 1em;
+    border-bottom-right-radius: 1em;
+    -moz-box-shadow: 2px 2px 3px var(--fb-toc-shadow, rgba(0,0,0,0.2));
+    box-shadow: 2px 2px 3px var(--fb-toc-shadow, rgba(0,0,0,0.2));
+    max-height: 90%;
+    overflow-y: auto;
+}
+
+div#contents > div {
+    font-family: serif;
+    font-size: 2em;
+    color: var(--fb-toc-text, #666666);
+    text-align: center;
+    padding: 0.1em 0.25em 0.25em 0.25em;
+}
+
+div#contents:hover > div {
+    display: none;
+}
+
+div#contents:hover li {
+    display: block;
+}
+
+div#contents li {
+    display: none;
+    line-height: 95%;
+}
+
+div#contents img {
+    display: none;
+}
+
+div#contents fb2|* {
+    font-size: small;
+    text-align: left;
+    display: inline;
+}
+
+div#contents a {
+    color: var(--fb-toc-text, #000000);
+    text-decoration: none;
+    padding: 0.2em 0.5em 0.2em 1em;
+    display: block;
+}
+
+div#contents a:visited {
+    color: var(--fb-toc-text, #000000);
+}
+
+div#contents li a {
+    padding-left: 1em;
+}
+
+div#contents li li a {
+    padding-left: 2em;
+}
+
+div#contents li li li a {
+    padding-left: 3em;
+}
+
+div#contents li li li li a {
+    padding-left: 4em;
+}
+
+div#contents li li li li li a {
+    padding-left: 5em;
+}
+
+div#contents a:hover {
+    background: var(--fb-toc-hover-bg, #fffff0);
+    text-decoration: underline;
+}
+
+div#contents fb2|title fb2|a[type="note"] {
+    display: none;
+}

@@ -1,0 +1,25 @@
+@namespace url("http://www.gribuser.ru/xml/fictionbook/2.0");
+
+FictionBook {
+    max-width: 100%;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+a[type="note"] {
+    background: transparent;
+    cursor: default;
+}
+
+a[type="note"]:hover section {
+    display: none;
+}
+
+@namespace html url("http://www.w3.org/1999/xhtml");
+
+html|div#contents {
+    display: none;
+}

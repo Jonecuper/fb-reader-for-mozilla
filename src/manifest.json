@@ -1,0 +1,95 @@
+{
+  "description": "FB2 e-book reader with dark mode and customizable themes",
+  "manifest_version": 2,
+  "name": "FB2 Night Reader",
+  "version": "1.0.0",
+  "homepage_url": "https://github.com/anomalyco/fb-reader-for-mozilla",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "24": "icons/icon-24.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "64": "icons/icon-64.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "applications": {
+    "gecko": {
+      "id": "fb2-night-reader@local",
+      "strict_min_version": "68.0"
+    }
+  },
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "webRequest",
+    "webRequestBlocking",
+    "*://*/*.fb2*",
+    "*://*/*.FB2*",
+    "*://*/*.Fb2*",
+    "*://*/*.fB2*"
+  ],
+
+  "browser_action": {
+    "default_title": "FB2 Night Reader — Settings",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+
+  "background": {
+    "scripts": [
+      "jszip.js",
+      "settings.js",
+      "streamfilter.js"
+    ]
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*.fb2",
+        "file:///*.FB2",
+        "file:///*.Fb2",
+        "file:///*.fB2"
+      ],
+      "js": [
+        "settings.js",
+        "tools.js",
+        "local.js",
+        "content.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "*://*/*.fb2",
+        "*://*/*.FB2",
+        "*://*/*.Fb2",
+        "*://*/*.fB2",
+        "*://*/*.fb2*",
+        "*://*/*.FB2*",
+        "*://*/*.Fb2*",
+        "*://*/*.fB2*"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+
+  "web_accessible_resources": [
+    "icons/icon-16.png",
+    "icons/icon-16-2x.png",
+    "css/fb2.css",
+    "css/html.css",
+    "css/print.css",
+    "tools.js"
+  ]
+}
